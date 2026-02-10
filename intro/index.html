@@ -1,0 +1,1296 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía completa para implementar automatización de backups seguros usando Python y Amazon S3">
+      
+      
+        <meta name="author" content="Alejandro Gámez">
+      
+      
+        <link rel="canonical" href="https://example.com/intro/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../install/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Introducción - Automatización de Backups Seguros con Python y AWS S3</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduccion-teorica" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Automatización de Backups Seguros con Python y AWS S3" class="md-header__button md-logo" aria-label="Automatización de Backups Seguros con Python y AWS S3" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Automatización de Backups Seguros con Python y AWS S3
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Introducción
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Introducción
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Instalación
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de Uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conclusions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Conclusiones
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Automatización de Backups Seguros con Python y AWS S3" class="md-nav__button md-logo" aria-label="Automatización de Backups Seguros con Python y AWS S3" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Automatización de Backups Seguros con Python y AWS S3
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contexto-y-fundamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexto y Fundamentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-un-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es un Backup?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="¿Qué es un Backup?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de Backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amazon-s3-almacenamiento-en-la-nube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amazon S3: Almacenamiento en la Nube
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Amazon S3: Almacenamiento en la Nube">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conceptos-clave-de-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conceptos Clave de S3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-que-python-para-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por Qué Python para Backups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Por Qué Python para Backups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boto3-el-sdk-de-aws-para-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boto3: El SDK de AWS para Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-en-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad en Backups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seguridad en Backups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regla-3-2-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla 3-2-1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cifrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cifrado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control de Acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estrategia-de-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estrategia de Backup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estrategia de Backup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frecuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frecuencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retencion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retención
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pruebas-de-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas de Recuperación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-de-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura de la Solución
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arquitectura de la Solución">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flujo-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujo de Trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Casos de Uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conclusions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contexto-y-fundamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexto y Fundamentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-un-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es un Backup?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="¿Qué es un Backup?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de Backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#amazon-s3-almacenamiento-en-la-nube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amazon S3: Almacenamiento en la Nube
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Amazon S3: Almacenamiento en la Nube">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conceptos-clave-de-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conceptos Clave de S3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-que-python-para-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por Qué Python para Backups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Por Qué Python para Backups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boto3-el-sdk-de-aws-para-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boto3: El SDK de AWS para Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-en-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad en Backups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seguridad en Backups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regla-3-2-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla 3-2-1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cifrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cifrado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control de Acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estrategia-de-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estrategia de Backup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estrategia de Backup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frecuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frecuencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retencion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retención
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pruebas-de-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas de Recuperación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-de-la-solucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura de la Solución
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arquitectura de la Solución">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flujo-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujo de Trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Casos de Uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="introduccion-teorica">Introducción Teórica<a class="headerlink" href="#introduccion-teorica" title="Permanent link">&para;</a></h1>
+<h2 id="contexto-y-fundamentos">Contexto y Fundamentos<a class="headerlink" href="#contexto-y-fundamentos" title="Permanent link">&para;</a></h2>
+<p>En esta sección se explican los conceptos fundamentales sobre backups y AWS S3.</p>
+<hr />
+<h2 id="que-es-un-backup">¿Qué es un Backup?<a class="headerlink" href="#que-es-un-backup" title="Permanent link">&para;</a></h2>
+<p>Un backup o copia de seguridad es una copia duplicada de datos almacenada en una ubicación separada del original. Los backups sirven para:</p>
+<ul>
+<li>Recuperar datos tras fallos del sistema</li>
+<li>Proteger información contra errores humanos</li>
+<li>Cumplir con requisitos legales</li>
+<li>Mantener la continuidad del negocio</li>
+</ul>
+<h3 id="tipos-de-backup">Tipos de Backup<a class="headerlink" href="#tipos-de-backup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Descripción</th>
+<th>Ventajas</th>
+<th>Desventajas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completo</td>
+<td>Copia total de todos los datos</td>
+<td>Restauración rápida</td>
+<td>Consume mucho espacio</td>
+</tr>
+<tr>
+<td>Incremental</td>
+<td>Solo cambios desde el último backup</td>
+<td>Ahorra espacio</td>
+<td>Restauración más lenta</td>
+</tr>
+<tr>
+<td>Diferencial</td>
+<td>Cambios desde el último backup completo</td>
+<td>Balance entre espacio y tiempo</td>
+<td>Crece progresivamente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="amazon-s3-almacenamiento-en-la-nube">Amazon S3: Almacenamiento en la Nube<a class="headerlink" href="#amazon-s3-almacenamiento-en-la-nube" title="Permanent link">&para;</a></h2>
+<p>Amazon Simple Storage Service (S3) es un servicio de almacenamiento de objetos. Sus características principales son:</p>
+<ul>
+<li>Durabilidad del 99.999999999%</li>
+<li>Disponibilidad del 99.99%</li>
+<li>Escalabilidad alta</li>
+<li>Seguridad mediante cifrado y control de acceso</li>
+<li>Versionado de archivos</li>
+</ul>
+<h3 id="conceptos-clave-de-s3">Conceptos Clave de S3<a class="headerlink" href="#conceptos-clave-de-s3" title="Permanent link">&para;</a></h3>
+<p><strong>Bucket</strong>: Contenedor donde se almacenan los objetos. Cada bucket tiene un nombre único.</p>
+<p><strong>Objeto</strong>: Archivo individual almacenado en S3 (hasta 5 TB).</p>
+<p><strong>Versionado</strong>: Permite mantener múltiples versiones del mismo objeto.</p>
+<hr />
+<h2 id="por-que-python-para-backups">Por Qué Python para Backups<a class="headerlink" href="#por-que-python-para-backups" title="Permanent link">&para;</a></h2>
+<p>Python es adecuado para automatización de backups porque:</p>
+<ol>
+<li>Sintaxis simple y legible</li>
+<li>Biblioteca Boto3 para AWS</li>
+<li>Funciona en Windows, Linux y macOS</li>
+<li>Muchas librerías disponibles</li>
+<li>Buena documentación</li>
+</ol>
+<h3 id="boto3-el-sdk-de-aws-para-python">Boto3: El SDK de AWS para Python<a class="headerlink" href="#boto3-el-sdk-de-aws-para-python" title="Permanent link">&para;</a></h3>
+<p>Boto3 es la biblioteca oficial de AWS para Python. Con Boto3 se puede:</p>
+<ul>
+<li>Crear y eliminar buckets</li>
+<li>Subir y descargar archivos</li>
+<li>Gestionar permisos</li>
+<li>Configurar versionado y cifrado</li>
+</ul>
+<hr />
+<h2 id="seguridad-en-backups">Seguridad en Backups<a class="headerlink" href="#seguridad-en-backups" title="Permanent link">&para;</a></h2>
+<p>La seguridad es importante en cualquier estrategia de backup.</p>
+<h3 id="regla-3-2-1">Regla 3-2-1<a class="headerlink" href="#regla-3-2-1" title="Permanent link">&para;</a></h3>
+<p>La regla básica de backups es:</p>
+<ul>
+<li>3 copias de los datos</li>
+<li>2 medios de almacenamiento diferentes</li>
+<li>1 copia fuera de las instalaciones</li>
+</ul>
+<h3 id="cifrado">Cifrado<a class="headerlink" href="#cifrado" title="Permanent link">&para;</a></h3>
+<ul>
+<li>En tránsito: TLS/SSL durante la transferencia</li>
+<li>En reposo: AES-256 en el almacenamiento</li>
+</ul>
+<h3 id="control-de-acceso">Control de Acceso<a class="headerlink" href="#control-de-acceso" title="Permanent link">&para;</a></h3>
+<ul>
+<li>IAM Policies: Permisos granulares</li>
+<li>Bucket Policies: Restricciones a nivel de bucket</li>
+<li>Credenciales seguras</li>
+</ul>
+<hr />
+<h2 id="estrategia-de-backup">Estrategia de Backup<a class="headerlink" href="#estrategia-de-backup" title="Permanent link">&para;</a></h2>
+<p>Para una estrategia efectiva considera:</p>
+<h3 id="frecuencia">Frecuencia<a class="headerlink" href="#frecuencia" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Datos críticos: Backups diarios</li>
+<li>Datos importantes: Backups semanales</li>
+<li>Datos archivados: Backups mensuales</li>
+</ul>
+<h3 id="retencion">Retención<a class="headerlink" href="#retencion" title="Permanent link">&para;</a></h3>
+<p>Define políticas según:</p>
+<ul>
+<li>Requisitos legales</li>
+<li>Necesidades del negocio</li>
+<li>Costos de almacenamiento</li>
+</ul>
+<h3 id="pruebas-de-recuperacion">Pruebas de Recuperación<a class="headerlink" href="#pruebas-de-recuperacion" title="Permanent link">&para;</a></h3>
+<p>Es importante realizar pruebas periódicas de restauración para verificar que los backups funcionan correctamente.</p>
+<hr />
+<h2 id="arquitectura-de-la-solucion">Arquitectura de la Solución<a class="headerlink" href="#arquitectura-de-la-solucion" title="Permanent link">&para;</a></h2>
+<p>El sistema de backup sigue esta arquitectura:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Servidor Local → Script Python → Compresión → Boto3 → Amazon S3
+</span></code></pre></div>
+<h3 id="flujo-de-trabajo">Flujo de Trabajo<a class="headerlink" href="#flujo-de-trabajo" title="Permanent link">&para;</a></h3>
+<ol>
+<li>El script identifica los archivos a respaldar</li>
+<li>Se comprimen los archivos</li>
+<li>Se aplica cifrado opcional</li>
+<li>Boto3 sube los archivos a S3 mediante HTTPS</li>
+<li>Se verifica la integridad del backup</li>
+<li>Se registra la operación</li>
+</ol>
+<hr />
+<h2 id="casos-de-uso">Casos de Uso<a class="headerlink" href="#casos-de-uso" title="Permanent link">&para;</a></h2>
+<p>Esta solución es aplicable en:</p>
+<ul>
+<li>Empresas: Backup de bases de datos y documentos</li>
+<li>Sector sanitario: Historiales médicos</li>
+<li>Educación: Trabajos y recursos académicos</li>
+<li>Freelancers: Proyectos de clientes</li>
+</ul>
+<hr />
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Documentación oficial de AWS S3</li>
+<li>Guía de Boto3</li>
+<li>Buenas prácticas de backup</li>
+</ul>
+<hr />
+<p><a href="../">Volver al Inicio</a> | <a href="../install/">Ir a Instalación</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Alejandro Gámez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.python.org/" target="_blank" rel="noopener" title="www.python.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
